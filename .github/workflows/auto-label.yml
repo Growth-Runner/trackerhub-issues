@@ -1,0 +1,46 @@
+# Labels issues filed from the TrackerHub Report Issue modal.
+#
+# Pre-filled issue URLs bypass the template chooser, so template labels never
+# fire for them, and GitHub ignores the ?labels= param for users without
+# triage permission. This workflow labels by title shape instead:
+#   - "[Missing Provider] ..."            -> missing-provider
+#   - any other "[...]" bracketed prefix  -> provider-bug (the modal's prefix
+#     is the dynamic vendor list, e.g. "[GA4, Facebook Pixel]")
+#
+# The title is attacker-controlled input: it is only ever read from the event
+# payload inside github-script, never interpolated into a shell step.
+name: Auto-label issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = context.payload.issue.title || '';
+            const existing = (context.payload.issue.labels || []).map(
+              (l) => (typeof l === 'string' ? l : l.name)
+            );
+            let label = null;
+            if (/^\[missing provider\]/i.test(title)) {
+              label = 'missing-provider';
+            } else if (/^\[.+?\]/.test(title)) {
+              label = 'provider-bug';
+            }
+            if (!label || existing.includes('provider-bug') || existing.includes('missing-provider')) {
+              return;
+            }
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              labels: [label],
+            });

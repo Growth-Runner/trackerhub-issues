@@ -1,0 +1,38 @@
+name: Missing Provider Request
+description: Request support for an analytics provider not yet recognized
+labels: ["missing-provider"]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ **Issues here are public.** Remove or redact emails, user IDs, and other sensitive values before submitting."
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What provider is missing?
+    validations:
+      required: true
+  - type: input
+    id: provider-name
+    attributes:
+      label: Provider Name
+      placeholder: "e.g., Heap Analytics, Matomo, Plausible"
+    validations:
+      required: true
+  - type: input
+    id: url-pattern
+    attributes:
+      label: Example URL Pattern
+      description: A typical request URL for this provider
+      placeholder: "e.g., https://heapanalytics.com/h?..."
+  - type: textarea
+    id: expected-data
+    attributes:
+      label: Expected Data
+      description: What data should be parsed from this provider?
+      placeholder: "e.g., page views, custom events, user properties"
+  - type: input
+    id: version
+    attributes:
+      label: TrackerHub Version
+      placeholder: "e.g., 0.1.12"

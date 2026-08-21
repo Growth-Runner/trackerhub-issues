@@ -1,0 +1,28 @@
+name: Provider Bug Report
+description: Report incorrect parsing or display of an analytics provider
+labels: ["provider-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ **Issues here are public.** Remove or redact emails, user IDs, and other sensitive values before submitting — the extension's Report Issue modal has redact controls."
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What's wrong with the provider parsing?
+      placeholder: "e.g., Page view events are being parsed as purchases"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TrackerHub Version
+      placeholder: "e.g., 0.1.12"
+    validations:
+      required: true
+  - type: textarea
+    id: requests
+    attributes:
+      label: Selected Requests
+      description: Paste the request details from the Report Issue modal
+      render: markdown
